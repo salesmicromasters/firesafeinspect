@@ -22,6 +22,7 @@ import { AlertCircle, CheckCircle, FlameKindling, Wind, Droplets, SprayCan, Wren
 import type { ExtinguisherType } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -45,7 +46,7 @@ const statusVariant: Record<InspectionStatus, "default" | "secondary" | "destruc
   Overdue: "overdue",
 };
 
-export default function TechnicianPage() {
+function TechnicianContent() {
   const searchParams = useSearchParams();
   const statusFilter = searchParams.get('status');
 
@@ -175,5 +176,13 @@ export default function TechnicianPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function TechnicianPage() {
+  return (
+    <Suspense fallback={<div className="p-4">Loading...</div>}>
+      <TechnicianContent />
+    </Suspense>
   );
 }

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from 'next/navigation'
-import React, { useState } from "react";
+import React, { useState, Suspense } from "react";
 import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode, ScanLine, Search, TestTube, Beaker } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -63,7 +63,7 @@ const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
 };
 
 
-export default function ExtinguishersPage() {
+function ExtinguishersContent() {
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState("");
   const statusFilter = searchParams.get('status');
@@ -235,5 +235,13 @@ export default function ExtinguishersPage() {
         </CardFooter>
       </Card>
     </div>
+  );
+}
+
+export default function ExtinguishersPage() {
+  return (
+    <Suspense fallback={<div className="p-4">Loading...</div>}>
+      <ExtinguishersContent />
+    </Suspense>
   );
 }
